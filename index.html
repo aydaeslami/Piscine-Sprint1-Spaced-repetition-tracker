@@ -4,5 +4,31 @@
     <script type="module" src="script.mjs"></script>
   </head>
   <body>
+         <h1>Spaced Repetition Tracker</h1>
+
+     <label for="userSelect">Select User:</label>
+  <select id="userSelect">
+    <option value=""> Select User </option>
+    <option value="user1">User_1</option>
+    <option value="user2">User_2</option>
+    <option value="user3">User_3</option>
+    <option value="user4">User_4</option>
+    <option value="user5">User_5</option>
+  </select>
+
+  <h2>Add New Topic</h2>
+  <form id="topicForm">
+    <label for="topicInput">Topic:</label>
+    <input type="text" id="topicInput" required />
+
+    <label for="dateInput">Date:</label>
+    <input type="date" id="dateInput" required />
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <h2>Agenda</h2>
+  <div id="agenda"></div>
+
   </body>
 </html>
