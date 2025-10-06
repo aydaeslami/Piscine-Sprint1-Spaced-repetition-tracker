@@ -4,8 +4,10 @@
 // Note that when running locally, in order to open a web page which uses modules, you must serve the directory over HTTP e.g. with https://www.npmjs.com/package/http-server
 // You can't open the index.html file using a file:// URL.
 
+localStorage.clear(); // clears all saved fake data for testing(This should be deleted after add topic h )
+
 import { getUserIds } from "./common.mjs";
-import { getData } from "./storage.mjs";
+import { getData, addData } from "./storage.mjs";
 const dropdown = document.getElementById("userSelect");
 let selectUserValue = "0";
 window.onload = function () {
@@ -19,7 +21,7 @@ window.onload = function () {
       "resultLabel"
     ).innerText = `Selected user is: User ${selectUserValue}`;
 
-    showAgenda(selectUserValue);
+    showAgenda(selectUserValue); //shows agenda for selected user
   });
 
   // document.querySelector("body").innerText = `There are ${users.length} users`;
@@ -32,9 +34,12 @@ function fillDropdownUser(users) {
     option.value = user;
     dropdown.add(option);
   });
+
+
 }
 
 // --------Function to Show Agenda----------
+
 
 function showAgenda(userId) {
   const agendaDiv = document.getElementById("agenda");
@@ -61,9 +66,13 @@ function showAgenda(userId) {
 
   //formats start date (dd/mm/yyyy)
   function startDateFormat(dateString) {
-    const date = new date(dateString);
+    const date = new Date(dateString);
     return `${date.getDate()}/ ${date.getMonth() + 1} / ${date.getFullYear()}`;
   }
 }
 
-showAgenda(userId);
+//----Fake data for testing functionality---------
+  addData("1", [
+    { topic: "JavaScript Loops", startDate: "2025-10-05" },
+    { topic: "Functions", startDate: "2025-10-07" },
+  ]);
