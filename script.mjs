@@ -72,12 +72,12 @@ function showAgenda(userId) {
 
   // to filter UPCOMING dates
   const today = new Date();
-  const upcoming = userData.filter((item)=> new Date(item.date) >= today); // EXPLAIN
+  const upcoming = userData.filter((item)=> new Date(item.date).setHours(0,0,0,0) >= today.setHours(0,0,0,0)); // EXPLAIN
 
   //loop through each topic and display them.
   upcoming.forEach((topic) => { // EXPLAIN
     const div = document.createElement("div");
-    div.textContent = `Topic: ${topic.topic} | Date: ${startDateFormat(
+    div.textContent = `Topic: ${topic.topic} | Revision Date: ${startDateFormat(
       topic.date
     )}`;
     agendaDiv.appendChild(div);
@@ -100,11 +100,23 @@ function showAgenda(userId) {
 function addTopic(userId){
   const topic = topicInput.value.trim();
   const startDate = new Date(dateInput.value);
+  
+  // validation controls before submit
+  if (!userId || userId === '0'){
+    alert("Please select user.")
+    return;
+  }
+  if (!topic || isNaN(startDate)){
+    alert("Please enter a valid topic and date.")
+  }
 
   //calculate dates
   const revisionDates = calculateRevisionDates(startDate);
+  // include the start date on the agenda.
+  const allDates = [startDate, ...revisionDates];
+
   // create array of objects
-  const newEntries = revisionDates.map((date) => ({
+  const newEntries = allDates.map((date) => ({
     topic,date:date.toISOString().split("T")[0],
   }));
   //storing
