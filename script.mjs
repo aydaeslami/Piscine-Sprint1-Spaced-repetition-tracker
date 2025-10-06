@@ -18,6 +18,8 @@ window.onload = function () {
     document.getElementById(
       "resultLabel"
     ).innerText = `Selected user is: User ${selectUserValue}`;
+
+    showAgenda(selectUserValue);
   });
 
   // document.querySelector("body").innerText = `There are ${users.length} users`;
@@ -32,4 +34,17 @@ function fillDropdownUser(users) {
   });
 }
 
-// --------function to Show Agenda----------
+// --------Function to Show Agenda----------
+
+function showAgenda(userId) {
+  const agendaDiv = document.getElementById("agenda");
+  agendaDiv.innerHTML = "";
+
+  const userData = getData(userId)
+  if(!userData || userData.length === 0){
+    agendaDiv.textContent = `User ${userId} has no Agenda available. Please add new topic`;
+    return;
+  }
+}
+
+showAgenda(userId)
