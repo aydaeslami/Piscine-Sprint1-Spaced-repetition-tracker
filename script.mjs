@@ -74,5 +74,5 @@ function showAgenda(userId) {
 //----Fake data for testing functionality---------
   addData("1", [
     { topic: "JavaScript Loops", startDate: "2025-10-05" },
-    { topic: "Functions", startDate: "2025-10-07" },
+    { topic: "Functions", startDate: "2025-10-13" },
   ]);
