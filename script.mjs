@@ -40,11 +40,29 @@ function showAgenda(userId) {
   const agendaDiv = document.getElementById("agenda");
   agendaDiv.innerHTML = "";
 
+  //check if agenda is available.
   const userData = getData(userId)
   if(!userData || userData.length === 0){
     agendaDiv.textContent = `User ${userId} has no Agenda available. Please add new topic`;
     return;
   }
+
+  //Sort topics by next review date. The earliest date first
+userData.sort((a,b) => new Date(a.startDate) - new Date(b. startDate))
+
+//loop through each topic and display them.
+userData.forEach((topic)=> {
+  const div = document.createElement("div");
+  div.textContent = `Topic: ${topic.topic} | Start Date: ${startDateFormat(topic.startDate)}`;
+  agendaDiv.appendChild(div)
+});
+
+//formats start date (dd/mm/yyyy)
+function startDateFormat(dateString){
+  const date = new date(dateString);
+  return `${date.getDate()}/ ${date.getMonth() + 1} / ${date.getFullYear()}`;
+}
+
 }
 
 showAgenda(userId)
