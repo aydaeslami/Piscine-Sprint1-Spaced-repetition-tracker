@@ -4,7 +4,7 @@
 // Note that when running locally, in order to open a web page which uses modules, you must serve the directory over HTTP e.g. with https://www.npmjs.com/package/http-server
 // You can't open the index.html file using a file:// URL.
 
-import { getUserIds} from "./common.mjs";
+import { getUserIds } from "./common.mjs";
 import { getData } from "./storage.mjs";
 const dropdown = document.getElementById("userSelect");
 let selectUserValue = "0";
@@ -40,29 +40,30 @@ function showAgenda(userId) {
   const agendaDiv = document.getElementById("agenda");
   agendaDiv.innerHTML = "";
 
-  //check if agenda is available.
-  const userData = getData(userId)
-  if(!userData || userData.length === 0){
+  //check if agenda is available and display message if no agenda available
+  const userData = getData(userId);
+  if (!userData || userData.length === 0) {
     agendaDiv.textContent = `User ${userId} has no Agenda available. Please add new topic`;
     return;
   }
 
   //Sort topics by next review date. The earliest date first
-userData.sort((a,b) => new Date(a.startDate) - new Date(b. startDate))
+  userData.sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
 
-//loop through each topic and display them.
-userData.forEach((topic)=> {
-  const div = document.createElement("div");
-  div.textContent = `Topic: ${topic.topic} | Start Date: ${startDateFormat(topic.startDate)}`;
-  agendaDiv.appendChild(div)
-});
+  //loop through each topic and display them.
+  userData.forEach((topic) => {
+    const div = document.createElement("div");
+    div.textContent = `Topic: ${topic.topic} | Start Date: ${startDateFormat(
+      topic.startDate
+    )}`;
+    agendaDiv.appendChild(div);
+  });
 
-//formats start date (dd/mm/yyyy)
-function startDateFormat(dateString){
-  const date = new date(dateString);
-  return `${date.getDate()}/ ${date.getMonth() + 1} / ${date.getFullYear()}`;
+  //formats start date (dd/mm/yyyy)
+  function startDateFormat(dateString) {
+    const date = new date(dateString);
+    return `${date.getDate()}/ ${date.getMonth() + 1} / ${date.getFullYear()}`;
+  }
 }
 
-}
-
-showAgenda(userId)
+showAgenda(userId);
