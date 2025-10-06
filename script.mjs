@@ -5,8 +5,28 @@
 // You can't open the index.html file using a file:// URL.
 
 import { getUserIds } from "./common.mjs";
-
+const dropdown = document.getElementById("userSelect");
+let selectUserValue = "0";
 window.onload = function () {
   const users = getUserIds();
-  document.querySelector("body").innerText = `There are ${users.length} users`;
+  // Call function to fill dropdown
+  fillDropdownUser(users);
+  // Add event listener to dropdown to get selected value
+  dropdown.addEventListener("change", function () {
+    selectUserValue = this.value;
+    document.getElementById(
+      "resultLabel"
+    ).innerText = `Selected user is: User ${selectUserValue}`;
+  });
+
+  // document.querySelector("body").innerText = `There are ${users.length} users`;
 };
+// Function to fill dropdown with user ids
+function fillDropdownUser(users) {
+  users.forEach((user) => {
+    let option = document.createElement("option");
+    option.text = `User ${user} `;
+    option.value = user;
+    dropdown.add(option);
+  });
+}
