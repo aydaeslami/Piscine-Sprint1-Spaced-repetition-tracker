@@ -1,6 +1,13 @@
 export function getUserIds() {
   return ["1", "2", "3", "4", "5"];
 }
+
+//---------sort topic by next review date. Earliest date first-----------
+export function sortTopicsByDate(userData){
+ return userData.sort((a,b) => new Date(a.date) - new Date(b.date))
+}
+
+
 export function addDays(date, days) {
   const newDate = new Date(date);
   newDate.setDate(newDate.getDate() + days);

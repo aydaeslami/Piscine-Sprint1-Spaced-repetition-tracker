@@ -1,4 +1,12 @@
 import { getUserIds, addDays,addMonths,addYears, calculateRevisionDates, } from "./common.mjs";
+import {
+  getUserIds,
+  addDays,
+  calculateRevisionDates,
+  addMonths,
+  addYears,
+  sortTopicsByDate,
+} from "./common.mjs";
 import { getData, addData } from "./storage.mjs";
 const dropdown = document.getElementById("userSelect");
 let selectUserValue = "0";
@@ -55,13 +63,13 @@ function showAgenda(userId) {
   }
 
   //Sort topics by next review date. The earliest date first
-  userData.sort((a, b) => new Date(a.date) - new Date(b.date));
+  sortTopicsByDate(userData);
 
     // to filter upcoming dates
   const today = new Date().toISOString().split("T")[0];
 
   const upcoming = userData.filter(
-    (item) => item.date >= today 
+    (item) => item.date >= today
   );
 
   //loop through each topic and display them.
@@ -92,6 +100,7 @@ function addTopic(userId) {
   }
   if (!topic || isNaN(startDate)) {
     alert("Please enter a valid topic and date.");
+    return;
   }
 
   //calculate dates
@@ -100,7 +109,7 @@ function addTopic(userId) {
   // create array of objects
   const newEntries = revisionDates.map((date) => ({
     topic,
-    date: date.toISOString().split("T")[0],
+    date,
   }));
   //storing
   addData(userId, newEntries);
@@ -110,26 +119,3 @@ function addTopic(userId) {
   // rendering...
   showAgenda(userId);
 }
-// --- date calculation functions ------
-// function calculateRevisionDates(startDate) {
-//   return [
-//     addDays(startDate, 7),
-//     addMonths(startDate, 1),
-//     addMonths(startDate, 3),
-//     addMonths(startDate, 6),
-//     addYears(startDate, 1),
-//   ];
-// }
-
-// function addMonths(date, months) {
-//   const newDate = new Date(date);
-//   newDate.setMonth(newDate.getMonth() + months);
-//   return newDate;
-// }
-// function addYears(date, years) {
-//   const newDate = new Date(date);
-//   newDate.setFullYear(newDate.getFullYear() + years);
-//   return newDate;
-// }
-// ---- exporting functions for testing -----
-export { addDays, addMonths, addYears };
