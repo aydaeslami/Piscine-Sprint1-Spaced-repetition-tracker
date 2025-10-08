@@ -1,4 +1,4 @@
-import { getUserIds, addDays } from "./common.mjs";
+import { getUserIds, addDays, calculateRevisionDates } from "./common.mjs";
 import { getData, addData } from "./storage.mjs";
 const dropdown = document.getElementById("userSelect");
 let selectUserValue = "0";
@@ -111,25 +111,25 @@ function addTopic(userId) {
   showAgenda(userId);
 }
 // --- date calculation functions ------
-function calculateRevisionDates(startDate) {
-  return [
-    addDays(startDate, 7),
-    addMonths(startDate, 1),
-    addMonths(startDate, 3),
-    addMonths(startDate, 6),
-    addYears(startDate, 1),
-  ];
-}
+// function calculateRevisionDates(startDate) {
+//   return [
+//     addDays(startDate, 7),
+//     addMonths(startDate, 1),
+//     addMonths(startDate, 3),
+//     addMonths(startDate, 6),
+//     addYears(startDate, 1),
+//   ];
+// }
 
-function addMonths(date, months) {
-  const newDate = new Date(date);
-  newDate.setMonth(newDate.getMonth() + months);
-  return newDate;
-}
-function addYears(date, years) {
-  const newDate = new Date(date);
-  newDate.setFullYear(newDate.getFullYear() + years);
-  return newDate;
-}
+// function addMonths(date, months) {
+//   const newDate = new Date(date);
+//   newDate.setMonth(newDate.getMonth() + months);
+//   return newDate;
+// }
+// function addYears(date, years) {
+//   const newDate = new Date(date);
+//   newDate.setFullYear(newDate.getFullYear() + years);
+//   return newDate;
+// }
 // ---- exporting functions for testing -----
-export { addDays, addMonths, addYears, calculateRevisionDates };
+export { addDays, addMonths, addYears };
