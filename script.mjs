@@ -92,6 +92,7 @@ function addTopic(userId) {
   }
   if (!topic || isNaN(startDate)) {
     alert("Please enter a valid topic and date.");
+    return;
   }
 
   //calculate dates
@@ -100,7 +101,7 @@ function addTopic(userId) {
   // create array of objects
   const newEntries = revisionDates.map((date) => ({
     topic,
-    date: date.toISOString().split("T")[0],
+    date,
   }));
   //storing
   addData(userId, newEntries);
@@ -110,26 +111,3 @@ function addTopic(userId) {
   // rendering...
   showAgenda(userId);
 }
-// --- date calculation functions ------
-// function calculateRevisionDates(startDate) {
-//   return [
-//     addDays(startDate, 7),
-//     addMonths(startDate, 1),
-//     addMonths(startDate, 3),
-//     addMonths(startDate, 6),
-//     addYears(startDate, 1),
-//   ];
-// }
-
-// function addMonths(date, months) {
-//   const newDate = new Date(date);
-//   newDate.setMonth(newDate.getMonth() + months);
-//   return newDate;
-// }
-// function addYears(date, years) {
-//   const newDate = new Date(date);
-//   newDate.setFullYear(newDate.getFullYear() + years);
-//   return newDate;
-// }
-// ---- exporting functions for testing -----
-export { addDays, addMonths, addYears };
