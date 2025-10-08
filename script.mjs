@@ -1,9 +1,7 @@
+
 import {
   getUserIds,
-  addDays,
   calculateRevisionDates,
-  addMonths,
-  addYears,
   sortTopicsByDate,
 } from "./common.mjs";
 import { getData, addData } from "./storage.mjs";
@@ -57,7 +55,7 @@ function showAgenda(userId) {
   //check if agenda is available and display message if no agenda available
   const userData = getData(userId);
   if (!userData || userData.length === 0) {
-    agendaDiv.textContent = `User ${userId} has no Agenda available. Please add new topic`;
+    agendaDiv.textContent = `User ${userId} has no agenda yet. Please add a new topic`;
     return;
   }
 
