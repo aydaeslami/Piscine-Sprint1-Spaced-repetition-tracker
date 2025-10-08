@@ -1,4 +1,4 @@
-import { getUserIds, addDays, calculateRevisionDates } from "./common.mjs";
+import { getUserIds, addDays,addMonths,addYears, calculateRevisionDates, } from "./common.mjs";
 import { getData, addData } from "./storage.mjs";
 const dropdown = document.getElementById("userSelect");
 let selectUserValue = "0";
