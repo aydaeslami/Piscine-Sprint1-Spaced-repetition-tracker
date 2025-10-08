@@ -57,16 +57,15 @@ function showAgenda(userId) {
   //Sort topics by next review date. The earliest date first
   userData.sort((a, b) => new Date(a.date) - new Date(b.date));
 
-  // to filter UPCOMING dates
-  const today = new Date();
+    // to filter upcoming dates
+  const today = new Date().toISOString().split("T")[0];
+
   const upcoming = userData.filter(
-    (item) =>
-      new Date(item.date).setHours(0, 0, 0, 0) >= today.setHours(0, 0, 0, 0)
-  ); // EXPLAIN
+    (item) => item.date >= today 
+  );
 
   //loop through each topic and display them.
   upcoming.forEach((topic) => {
-    // EXPLAIN
     const div = document.createElement("div");
     div.textContent = `Topic: ${topic.topic} | Revision Date: ${startDateFormat(
       topic.date
