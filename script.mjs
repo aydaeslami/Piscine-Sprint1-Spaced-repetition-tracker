@@ -1,4 +1,11 @@
-import { getUserIds, addDays, calculateRevisionDates } from "./common.mjs";
+import {
+  getUserIds,
+  addDays,
+  calculateRevisionDates,
+  addMonths,
+  addYears,
+  sortTopicsByDate,
+} from "./common.mjs";
 import { getData, addData } from "./storage.mjs";
 const dropdown = document.getElementById("userSelect");
 let selectUserValue = "0";
@@ -55,13 +62,13 @@ function showAgenda(userId) {
   }
 
   //Sort topics by next review date. The earliest date first
-  userData.sort((a, b) => new Date(a.date) - new Date(b.date));
+  sortTopicsByDate(userData);
 
     // to filter upcoming dates
   const today = new Date().toISOString().split("T")[0];
 
   const upcoming = userData.filter(
-    (item) => item.date >= today 
+    (item) => item.date >= today
   );
 
   //loop through each topic and display them.
@@ -100,7 +107,7 @@ function addTopic(userId) {
   // create array of objects
   const newEntries = revisionDates.map((date) => ({
     topic,
-    date: date.toISOString().split("T")[0],
+    date: date
   }));
   //storing
   addData(userId, newEntries);
