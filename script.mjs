@@ -1,4 +1,4 @@
-import { getUserIds, addDays } from "./common.mjs";
+import { getUserIds, addDays,addMonths,addYears } from "./common.mjs";
 import { getData, addData } from "./storage.mjs";
 const dropdown = document.getElementById("userSelect");
 let selectUserValue = "0";
@@ -124,15 +124,6 @@ function calculateRevisionDates(startDate) {
   ];
 }
 
-function addMonths(date, months) {
-  const newDate = new Date(date);
-  newDate.setMonth(newDate.getMonth() + months);
-  return newDate;
-}
-function addYears(date, years) {
-  const newDate = new Date(date);
-  newDate.setFullYear(newDate.getFullYear() + years);
-  return newDate;
-}
+
 // ---- exporting functions for testing -----
 export { addDays, addMonths, addYears, calculateRevisionDates };
