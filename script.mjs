@@ -97,11 +97,9 @@ function addTopic(userId) {
 
   //calculate dates
   const revisionDates = calculateRevisionDates(startDate);
-  // include the start date on the agenda.
-  const allDates = [startDate, ...revisionDates];
 
   // create array of objects
-  const newEntries = allDates.map((date) => ({
+  const newEntries = revisionDates.map((date) => ({
     topic,
     date: date.toISOString().split("T")[0],
   }));
