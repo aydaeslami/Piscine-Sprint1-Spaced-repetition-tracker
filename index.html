@@ -1,21 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Space Repetition Tracker </title>
-    <script type="module" src="script.mjs"></script>
-  </head>
-  <body>
-         <h1>Spaced Repetition Tracker</h1>
 
-     <label for="userSelect">Select User:</label>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Repetition Tracker </title>
+  <script type="module" src="script.mjs"></script>
+</head>
+
+<body>
+  <h1>Spaced Repetition Tracker</h1>
+
+  <label for="userSelect">Select User:</label>
   <select id="userSelect">
     <option value="" disabled selected> Select User </option>
 
   </select>
 
-  <h2>Add New Topic </h2> <p id="resultLabel">Selected user is:  </p>
+  <h2>Add New Topic </h2>
+  <p id="resultLabel">Selected user is: </p>
   <form id="topicForm">
     <label for="topicInput">Topic:</label>
     <input type="text" id="topicInput" required>
@@ -29,5 +32,6 @@
   <h2>Agenda</h2>
   <div id="agenda"></div>
 
-  </body>
+</body>
+
 </html>
