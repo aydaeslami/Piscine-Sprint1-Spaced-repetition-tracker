@@ -1,4 +1,4 @@
-import { getUserIds, addDays, addMonths, addYears, calculateRevisionDates, sortTopicsByDate } from "./common.mjs";
+import { getUserIds, addDays, addMonths, calculateRevisionDates, sortTopicsByDate } from "./common.mjs";
 import assert from "node:assert";
 import test from "node:test";
 
@@ -58,7 +58,7 @@ test("addMonths handles new year rollover", () => {
   assert.equal(result.getFullYear(), 2026);
   });
 
-  
+
 //---test to sort topic by next review date. Earliest date first-----
 test("Sorts topics by Date from the earliest date to the latest", () => {
   const input = [
