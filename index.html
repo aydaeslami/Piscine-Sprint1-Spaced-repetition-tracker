@@ -9,29 +9,32 @@
 </head>
 
 <body>
-  <h1>Spaced Repetition Tracker</h1>
+  <header>
+    <h1>Spaced Repetition Tracker</h1>
+  </header>
+  
+  <main>
+    <label for="userSelect">Select User:</label>
+    <select id="userSelect">
+      <option value="" disabled selected> Select User </option>
+ 
+    </select>
 
-  <label for="userSelect">Select User:</label>
-  <select id="userSelect">
-    <option value="" disabled selected> Select User </option>
+    <h2>Add New Topic </h2>
+    <p id="resultLabel">Selected user is: </p>
+    <form id="topicForm">
+      <label for="topicInput">Topic:</label>
+      <input type="text" id="topicInput" required>
 
-  </select>
+      <label for="dateInput">Date:</label>
+      <input type="date" id="dateInput" required>
 
-  <h2>Add New Topic </h2>
-  <p id="resultLabel">Selected user is: </p>
-  <form id="topicForm">
-    <label for="topicInput">Topic:</label>
-    <input type="text" id="topicInput" required>
+      <button type="submit">Submit</button>
+    </form>
 
-    <label for="dateInput">Date:</label>
-    <input type="date" id="dateInput" required>
-
-    <button type="submit">Submit</button>
-  </form>
-
-  <h2>Agenda</h2>
-  <div id="agenda"></div>
-
+    <h2>Agenda</h2>
+    <div id="agenda"></div>
+  </main>
 </body>
-
+  
 </html>

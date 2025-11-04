@@ -7,10 +7,10 @@ export function sortTopicsByDate(userData){
  return userData.sort((a,b) => new Date(a.date) - new Date(b.date))
 }
 
-
+//NB: Always use UTC format to calculate dates so that day light savings does not affect the time calculation.
 export function addDays(date, days) {
   const newDate = new Date(date);
-  newDate.setDate(newDate.getDate() + days);
+  newDate.setUTCDate(newDate.getUTCDate() + days);
   return newDate;
 }
 export function calculateRevisionDates(startDate) {
@@ -25,11 +25,11 @@ export function calculateRevisionDates(startDate) {
 
 export function addMonths(date, months) {
   const newDate = new Date(date);
-  newDate.setMonth(newDate.getMonth() + months);
+  newDate.setUTCMonth(newDate.getUTCMonth() + months);
   return newDate;
 }
 export function addYears(date, years) {
   const newDate = new Date(date);
-  newDate.setFullYear(newDate.getFullYear() + years);
+  newDate.setUTCFullYear(newDate.getUTCFullYear() + years);
   return newDate;
 }
